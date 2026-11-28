@@ -2262,7 +2262,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </header>
 
 
-<div id="70d47a2c" class="cell" data-execution_count="1">
+<div id="b32cbf40" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> altair <span class="im">as</span> alt</span>
@@ -2316,7 +2316,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li>primary genre: the first genre listed for the song;</li>
 <li>explicit content: whether the track is marked explicit.</li>
 </ul>
-<div id="793a1cc9" class="cell" data-execution_count="2">
+<div id="fa77cf46" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Data Download</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> <span class="st">&quot;thedevastator/billboard-hot-100-audio-features&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> [<span class="st">&quot;Hot Stuff.csv&quot;</span>, <span class="st">&quot;Hot 100 Audio Features.csv&quot;</span>]</span>
@@ -2336,9 +2336,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <div class="cell-output cell-output-stderr">
 <pre><code>
   0%|          | 0.00/10.2M [00:00&lt;?, ?B/s]
- 10%|▉         | 1.00M/10.2M [00:00&lt;00:00, 10.1MB/s]
- 39%|███▉      | 4.00M/10.2M [00:00&lt;00:00, 21.3MB/s]
-100%|██████████| 10.2M/10.2M [00:00&lt;00:00, 35.9MB/s]</code></pre>
+ 69%|██████▉   | 7.00M/10.2M [00:00&lt;00:00, 69.7MB/s]
+100%|██████████| 10.2M/10.2M [00:00&lt;00:00, 57.7MB/s]</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Downloading to /root/.cache/kagglehub/datasets/thedevastator/billboard-hot-100-audio-features/versions/1/Hot 100 Audio Features.csv...</code></pre>
@@ -2346,19 +2345,18 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <div class="cell-output cell-output-stderr">
 <pre><code>
   0%|          | 0.00/3.26M [00:00&lt;?, ?B/s]
- 31%|███       | 1.00M/3.26M [00:00&lt;00:00, 9.96MB/s]
-100%|██████████| 3.26M/3.26M [00:00&lt;00:00, 23.0MB/s]</code></pre>
+100%|██████████| 3.26M/3.26M [00:00&lt;00:00, 41.0MB/s]</code></pre>
 </div>
 </div>
 <p>The code above was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai</p>
 </section>
 <section id="drop-unused-data-and-process-data" class="level3">
 <h3 class="anchored" data-anchor-id="drop-unused-data-and-process-data">Drop unused data and process data</h3>
-<div id="53df27b9" class="cell" data-execution_count="3">
+<div id="1ea854d2" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df1 <span class="op">=</span> df1.drop(columns<span class="op">=</span>[<span class="st">&quot;url&quot;</span>, <span class="st">&quot;SongID&quot;</span>])</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>df2 <span class="op">=</span> df2.drop(columns<span class="op">=</span>[<span class="st">&quot;SongID&quot;</span>, <span class="st">&quot;spotify_track_id&quot;</span>, <span class="st">&quot;spotify_track_preview_url&quot;</span>, <span class="st">&quot;spotify_track_album&quot;</span>, <span class="st">&quot;mode&quot;</span>,])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="56aa8897" class="cell" data-execution_count="4">
+<div id="b2bd264c" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df_final <span class="op">=</span> pd.merge(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    df1,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    df2,</span>
@@ -2370,7 +2368,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </section>
 <section id="write-df_final-to-a-cleaned-dataset" class="level3">
 <h3 class="anchored" data-anchor-id="write-df_final-to-a-cleaned-dataset">Write df_final to a cleaned dataset</h3>
-<div id="6f875c63" class="cell" data-execution_count="5">
+<div id="6f1aad51" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#drop unused columns in df_final </span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>df_final.info()</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>df_final <span class="op">=</span> df_final.drop(columns<span class="op">=</span>[<span class="st">&quot;index_x&quot;</span>, <span class="st">&quot;Instance&quot;</span>, <span class="st">&quot;index_y&quot;</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2409,7 +2407,7 @@ dtypes: float64(14), int64(6), object(1), str(4)
 memory usage: 63.0+ MB</code></pre>
 </div>
 </div>
-<div id="74516069" class="cell" data-execution_count="6">
+<div id="c41bb686" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df_final <span class="op">=</span> (</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    df_final[df_final[<span class="st">&quot;Week Position&quot;</span>] <span class="op">==</span> df_final[<span class="st">&quot;Peak Position&quot;</span>]]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">&quot;WeekID&quot;</span>)</span>
@@ -2438,7 +2436,7 @@ Index: []</code></pre>
 <section id="keep-one-genre-per-song" class="level3">
 <h3 class="anchored" data-anchor-id="keep-one-genre-per-song">Keep one genre per song</h3>
 <p>Each song can have several genres (for example, [‘dance pop’, ‘pop’, ‘post-teen pop’]). We keep only the first one as a single string.</p>
-<div id="f9f5f92b" class="cell" data-execution_count="7">
+<div id="c14542e4" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> first_genre(val):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># if the column is empty/null/none, it returns NaN</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pd.isna(val):</span>
@@ -2467,7 +2465,7 @@ Index: []</code></pre>
 </section>
 <section id="drop-unused-columns" class="level3">
 <h3 class="anchored" data-anchor-id="drop-unused-columns">Drop unused columns</h3>
-<div id="21846c1a" class="cell" data-execution_count="8">
+<div id="853df2c6" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df_final <span class="op">=</span> df_final.drop(columns<span class="op">=</span>[<span class="st">&quot;Previous Week Position&quot;</span>, <span class="st">&quot;spotify_genre&quot;</span>])</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop rows with missing values</span></span>
@@ -2476,7 +2474,7 @@ Index: []</code></pre>
 </section>
 <section id="save-the-processed-dataset" class="level3">
 <h3 class="anchored" data-anchor-id="save-the-processed-dataset">Save the processed dataset</h3>
-<div id="37def25d" class="cell" data-execution_count="9">
+<div id="622e69a9" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df_final.to_csv(<span class="st">&quot;../data/processed/df_final_cleaned.csv&quot;</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>df_final[<span class="st">&quot;top_10&quot;</span>] <span class="op">=</span> (df_final[<span class="st">&quot;Peak Position&quot;</span>] <span class="op">&lt;=</span> <span class="dv">10</span>).astype(<span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2484,7 +2482,7 @@ Index: []</code></pre>
 </section>
 <section id="split-into-train-and-test-sets" class="level3">
 <h3 class="anchored" data-anchor-id="split-into-train-and-test-sets">Split into train and test sets</h3>
-<div id="b4bd28fa" class="cell" data-execution_count="10">
+<div id="0b38aaf8" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>train_df, test_df <span class="op">=</span> train_test_split(df_final, test_size <span class="op">=</span> <span class="fl">0.3</span>, random_state<span class="op">=</span> <span class="dv">552</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>train_df.to_csv(<span class="st">&quot;../data/processed/df_final_train.csv&quot;</span>, index<span class="op">=</span><span class="va">False</span>)</span>
@@ -2496,7 +2494,7 @@ Index: []</code></pre>
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <section id="preprocessing" class="level3">
 <h3 class="anchored" data-anchor-id="preprocessing">Preprocessing</h3>
-<div id="ee718d69" class="cell" data-execution_count="11">
+<div id="03bfc0d8" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> train_df.drop(columns<span class="op">=</span>[<span class="st">&quot;top_10&quot;</span>])</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>y_train <span class="op">=</span> train_df[<span class="st">&quot;top_10&quot;</span>]</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>X_test <span class="op">=</span> test_df.drop(columns<span class="op">=</span>[<span class="st">&quot;top_10&quot;</span>])</span>
@@ -2506,7 +2504,7 @@ Index: []</code></pre>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>X_train[<span class="st">&quot;year&quot;</span>] <span class="op">=</span> pd.to_datetime(X_train[<span class="st">&quot;WeekID&quot;</span>]).dt.year</span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>X_test[<span class="st">&quot;year&quot;</span>] <span class="op">=</span> pd.to_datetime(X_test[<span class="st">&quot;WeekID&quot;</span>]).dt.year</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="47f93c6b" class="cell" data-execution_count="12">
+<div id="63b505f4" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>numeric_features <span class="op">=</span> [</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;danceability&quot;</span>, <span class="st">&quot;energy&quot;</span>, <span class="st">&quot;valence&quot;</span>, <span class="st">&quot;loudness&quot;</span>, <span class="st">&quot;tempo&quot;</span>,</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;acousticness&quot;</span>, <span class="st">&quot;speechiness&quot;</span>, <span class="st">&quot;instrumentalness&quot;</span>, <span class="st">&quot;liveness&quot;</span>,</span>
@@ -4145,7 +4143,7 @@ forceTheme('sk-container-id-1');</script>
 </section>
 <section id="baseline-model" class="level3">
 <h3 class="anchored" data-anchor-id="baseline-model">Baseline model</h3>
-<div id="b287cb94" class="cell" data-execution_count="13">
+<div id="24afbe4c" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dummy_pipe <span class="op">=</span> make_pipeline(preprocessor, DummyClassifier(strategy<span class="op">=</span><span class="st">&quot;most_frequent&quot;</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>scoring <span class="op">=</span> [<span class="st">&quot;accuracy&quot;</span>, <span class="st">&quot;precision&quot;</span>, <span class="st">&quot;recall&quot;</span>, <span class="st">&quot;f1&quot;</span>]</span>
@@ -4157,7 +4155,7 @@ forceTheme('sk-container-id-1');</script>
 </section>
 <section id="logistic-regression" class="level3">
 <h3 class="anchored" data-anchor-id="logistic-regression">Logistic regression</h3>
-<div id="38cd1d5c" class="cell" data-execution_count="14">
+<div id="f7a64375" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>lr_pipe <span class="op">=</span> make_pipeline(preprocessor, LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, random_state<span class="op">=</span><span class="dv">522</span>))</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>param_grid <span class="op">=</span> {</span>
@@ -4177,7 +4175,7 @@ forceTheme('sk-container-id-1');</script>
  &#39;logisticregression__class_weight&#39;: &#39;balanced&#39;}</code></pre>
 </div>
 </div>
-<div id="f75b1934" class="cell" data-execution_count="15">
+<div id="8598d2c4" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> pd.DataFrame(search.cv_results_).iloc[search.best_index_]</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>results[<span class="st">&quot;Logistic regression (tuned)&quot;</span>] <span class="op">=</span> pd.Series({</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;</span><span class="sc">{</span>split<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">&quot;</span>: best[<span class="ss">f&quot;mean_</span><span class="sc">{</span>split<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">&quot;</span>]</span>
@@ -4240,7 +4238,7 @@ forceTheme('sk-container-id-1');</script>
 <h2 class="anchored" data-anchor-id="results-discussion">Results &amp; Discussion</h2>
 <section id="exploratory-data-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory data analysis</h3>
-<div id="6ee4fb62" class="cell" data-execution_count="16">
+<div id="247ffee3" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Table 2: average audio feature values for Top 10 vs. non-Top 10 songs</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (training data only)</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>table_1 <span class="op">=</span> (</span>
@@ -4301,7 +4299,7 @@ forceTheme('sk-container-id-1');</script>
 </div>
 <p><em>Table 2: Summary of audio features by Top 10 status.</em></p>
 <p>Table 2 summarizes the average values of five audio features for songs that did and did not reach the Top 10 in the training data. We selected these five features (danceability, energy, valence, loudness and tempo) because they are commonly used to describe a song’s overall sound. The differences between the two groups are quite small. Top 10 songs are slightly more danceable (0.62 vs. 0.60) and have slightly higher valence (0.63 vs. 0.60), while energy, loudness and tempo are nearly identical. This tells us that no single audio feature strongly separates Top 10 songs from other songs.</p>
-<div id="ae376182" class="cell" data-execution_count="17">
+<div id="0af32ae2" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 1: number of songs that did and did not reach the Top 10</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (training data only)</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>class_counts <span class="op">=</span> (</span>
@@ -4332,22 +4330,22 @@ forceTheme('sk-container-id-1');</script>
 <div class="cell-output cell-output-display" data-execution_count="17">
 
 <style>
-#altair-viz-7994b53a63224ad18a6728473c284b62.vega-embed {
+#altair-viz-273618872b7f4ec587eb7364fc86c278.vega-embed {
 width: 100%;
 display: flex;
 }
-#altair-viz-7994b53a63224ad18a6728473c284b62.vega-embed details,
-#altair-viz-7994b53a63224ad18a6728473c284b62.vega-embed details summary {
+#altair-viz-273618872b7f4ec587eb7364fc86c278.vega-embed details,
+#altair-viz-273618872b7f4ec587eb7364fc86c278.vega-embed details summary {
 position: relative;
 }
 </style>
-<div id="altair-viz-7994b53a63224ad18a6728473c284b62"></div>
+<div id="altair-viz-273618872b7f4ec587eb7364fc86c278"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-7994b53a63224ad18a6728473c284b62") {
-      outputDiv = document.getElementById("altair-viz-7994b53a63224ad18a6728473c284b62");
+    if (outputDiv.id !== "altair-viz-273618872b7f4ec587eb7364fc86c278") {
+      outputDiv = document.getElementById("altair-viz-273618872b7f4ec587eb7364fc86c278");
     }
 
     const paths = {
@@ -4401,7 +4399,7 @@ position: relative;
 </div>
 <p><em>Figure 1: Class balance of Top 10 vs. non-Top 10 songs.</em></p>
 <p>Figure 1 shows the number of songs in each class. We used a bar chart because it makes it easy to compare the counts of the two categories. The classes are highly imbalanced: only 2,081 songs (about 12%) reached the Top 10, compared to 14,770 songs that did not. Due to the imbalance, using only accuracy would be misleading (He and Garcia 2009), since a model that always predicted “Not Top 10” would still be about 88% accurate. Instead, we should use metrics such as recall and F1 score, which better reflect how well the model identifies Top 10 songs.</p>
-<div id="7b54db3d" class="cell" data-execution_count="18">
+<div id="48382889" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2: distribution of danceability by Top 10 status</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (training data only)</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>plot_df <span class="op">=</span> train_df.assign(</span>
@@ -4432,22 +4430,22 @@ position: relative;
 <div class="cell-output cell-output-display" data-execution_count="18">
 
 <style>
-#altair-viz-149308d93c0e4d0b81e241ad74568e2f.vega-embed {
+#altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5.vega-embed {
 width: 100%;
 display: flex;
 }
-#altair-viz-149308d93c0e4d0b81e241ad74568e2f.vega-embed details,
-#altair-viz-149308d93c0e4d0b81e241ad74568e2f.vega-embed details summary {
+#altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5.vega-embed details,
+#altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5.vega-embed details summary {
 position: relative;
 }
 </style>
-<div id="altair-viz-149308d93c0e4d0b81e241ad74568e2f"></div>
+<div id="altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-149308d93c0e4d0b81e241ad74568e2f") {
-      outputDiv = document.getElementById("altair-viz-149308d93c0e4d0b81e241ad74568e2f");
+    if (outputDiv.id !== "altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5") {
+      outputDiv = document.getElementById("altair-viz-dc1aadcc694e481f9f145a5ade5fb9b5");
     }
 
     const paths = {
@@ -4506,7 +4504,7 @@ position: relative;
 </section>
 <section id="test-set-evaluation" class="level3">
 <h3 class="anchored" data-anchor-id="test-set-evaluation">Test set evaluation</h3>
-<div id="d3f8507d" class="cell" data-execution_count="19">
+<div id="6b2db023" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>dummy_pipe.fit(X_train, y_train)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> {</span>
@@ -4562,7 +4560,7 @@ position: relative;
 </div>
 </div>
 <p><em>Table 3: Test set performance of the baseline and tuned logistic regression models.</em></p>
-<div id="90162881" class="cell" data-execution_count="20">
+<div id="300965f5" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>))</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_estimator(</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    search.best_estimator_, X_test, y_test,</span>
