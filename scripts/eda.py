@@ -1,16 +1,22 @@
 # eda.py
-# Reads the training data and saves the exploratory data analysis outputs:
+# Reads the training data and checks that the numeric columns are in a
+# sensible range and that each class is at least 10% of the songs (the
+# script stops if a check fails). Then it saves the EDA outputs:
 # Table 2 (average audio features by Top 10 status) as a .csv file, and
 # Figure 1 (class balance) and Figure 2 (danceability by Top 10 status) as .png files.
 #
 # Usage:
 # python scripts/eda.py --training-data data/processed/df_final_train.csv --output-dir results
+#
+# Checks:
+# the script checks value tanges and class balancs before creating an output
 
 from pathlib import Path
 
 import altair as alt
 import click
 import pandas as pd
+import pandera.pandas as pa
 
 alt.data_transformers.disable_max_rows()
 
@@ -37,6 +43,42 @@ def main(training_data, output_dir):
     figure_dir.mkdir(parents=True, exist_ok=True)
 
     train_df = pd.read_csv(training_data)
+
+    # Check 7: no outlier or anomalous values in the numeric columns
+    # Check 9: each class of top_10 is at least 10% of the songs
+    between_0_and_1 = pa.Check.in_range(0, 1)
+    schema = pa.DataFrameSchema(
+        {
+            "danceability": pa.Column(checks=between_0_and_1, nullable=True),
+            "energy": pa.Column(checks=between_0_and_1, nullable=True),
+            "valence": pa.Column(checks=between_0_and_1, nullable=True),
+            "acousticness": pa.Column(checks=between_0_and_1, nullable=True),
+            "speechiness": pa.Column(checks=between_0_and_1, nullable=True),
+            "instrumentalness": pa.Column(checks=between_0_and_1, nullable=True),
+            "liveness": pa.Column(checks=between_0_and_1, nullable=True),
+            "tempo": pa.Column(checks=pa.Check.in_range(0, 250), nullable=True),
+            "loudness": pa.Column(checks=pa.Check.in_range(-60, 5), nullable=True),
+            "spotify_track_duration_ms": pa.Column(
+                checks=pa.Check.gt(0), nullable=True
+            ),
+            "year": pa.Column(
+                checks=pa.Check.in_range(1958, 2021), nullable=True, required=False
+            ),
+        },
+        checks=[
+            pa.Check(
+                lambda df: df["top_10"]
+                .value_counts(normalize=True)
+                .reindex([0, 1], fill_value=0)
+                .min()
+                >= 0.1,
+                error="Each class of top_10 must be at least 10% of the songs.",
+            )
+        ],
+    )
+    # lazy=True reports every failed check at once; the script stops on failure
+    schema.validate(train_df, lazy=True)
+
     top_10_labels = train_df["top_10"].map({0: "Not Top 10", 1: "Top 10"})
 
     # Table 2: average audio feature values for Top 10 vs. non-Top 10 songs
