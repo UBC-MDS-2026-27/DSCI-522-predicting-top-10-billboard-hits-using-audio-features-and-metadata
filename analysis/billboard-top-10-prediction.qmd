@@ -83,124 +83,37 @@ for name in files:
     with open(downloaded, "rb") as src, open("../data/raw/" + name, "wb") as dst:
         dst.write(src.read())
 
-import pandas as pd
-
-df1 = pd.read_csv("../data/raw/Hot Stuff.csv", compression="zip", encoding="latin1")
-df2 = pd.read_csv("../data/raw/Hot 100 Audio Features.csv", compression="zip", encoding="latin1")
-
 ```
+
+The raw datasets are read and validated using `scripts/clean_split_data.py`.
 
 The code above was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
 
-
-
 ### Drop unused data and process data
 
-```{python}
-df1 = df1.drop(columns=["url", "SongID"])
-df2 = df2.drop(columns=["SongID", "spotify_track_id", "spotify_track_preview_url", "spotify_track_album", "mode",])
-```
-
-```{python}
-df_final = pd.merge(
-    df1,
-    df2,
-    left_on=["Song", "Performer"],
-    right_on=["Song", "Performer"],
-    how="inner"
-)
-
-```
+The raw datasets are processed using `scripts/clean_split_data.py`, which removes unused columns and merges the two datasets based on song and performer using an inner join.
 
 ### Write df_final to a cleaned dataset
-```{python}
 
-#drop unused columns in df_final 
-df_final.info()
-df_final = df_final.drop(columns=["index_x", "Instance", "index_y"])
-
-```
-
-
-```{python}
-df_final = (
-    df_final[df_final["Week Position"] == df_final["Peak Position"]]
-    .sort_values("WeekID")
-    .drop_duplicates(subset=["Song", "Performer"], keep="last")
-)
-
-
-### make sure none of the song/performer results are duplicated
-
-
-dupe_counts = (
-    df_final.groupby(["Song", "Performer"])
-          .size()
-          .reset_index(name="count")
-          .query("count > 1")
-          .sort_values("count", ascending=False)
-)
-print(dupe_counts)
-```
+The `scripts/clean_split_data.py` script removes unnecessary columns, retains each song at its peak chart position, and checks for duplicate song and performer combinations.
 
 ### Keep one genre per song
 
 Each song can have several genres (for example, ['dance pop', 'pop', 'post-teen pop']). We keep only the first one as a single string.
 
-```{python}
-def first_genre(val):
-    # if the column is empty/null/none, it returns NaN
-    if pd.isna(val):
-        return np.nan
-    # real list/tuple already
-    if isinstance(val, (list, tuple)):
-        return val[0] if len(val) else np.nan
-    # try to parse string like "['dance pop','pop']" or '["dance pop","pop"]'
-    s = str(val).strip()
-    try:
-        parsed = ast.literal_eval(s)
-        if isinstance(parsed, (list, tuple)) and parsed:
-            return parsed[0]
-    except Exception:
-        pass
-    # if it's a comma-separated string, take the first part
-    if "," in s:
-        return s.split(",")[0].strip().strip("'").strip('"')
-    # otherwise just return as-is
-    return s
-
-# keep original, write cleaned value to a new column
-df_final["primary_genre"] = df_final["spotify_genre"].apply(first_genre)
-
-```
-
-The code above (the first_genre function) was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
+The `scripts/clean_split_data.py` script extracts the first genre for each song and stores it in the `primary_genre` column.
 
 ### Drop unused columns
 
-```{python}
-df_final = df_final.drop(columns=["Previous Week Position", "spotify_genre"])
-
-# Drop rows with missing values
-df_final = df_final.dropna()
-```
+The `scripts/clean_split_data.py` script removes the unused columns `Previous Week Position` and `spotify_genre`, and drops rows containing missing values.
 
 ### Save the processed dataset
 
-```{python}
-df_final.to_csv("../data/processed/df_final_cleaned.csv", index=False)
-
-df_final["top_10"] = (df_final["Peak Position"] <= 10).astype(int)
-```
+The `scripts/clean_split_data.py` script creates the binary target variable `top_10`, extracts the year from `WeekID`, and saves the cleaned dataset to `data/processed/df_final_cleaned.csv`.
 
 ### Split into train and test sets
 
-```{python}
-train_df, test_df = train_test_split(df_final, test_size = 0.3, random_state= 552)
-
-train_df.to_csv("../data/processed/df_final_train.csv", index=False)
-test_df.to_csv("../data/processed/df_final_test.csv", index=False)
-```
+The `scripts/clean_split_data.py` script splits the cleaned dataset into 70% training data and 30% testing data using a random seed of 552. The resulting datasets are saved as `data/processed/df_final_train.csv` and `data/processed/df_final_test.csv`, respectively.
 
 ## Analysis 
 
@@ -212,11 +125,9 @@ y_train = train_df["top_10"]
 X_test = test_df.drop(columns=["top_10"])
 y_test = test_df["top_10"]
 
-# release era: year of the song's peak chart week
-X_train["year"] = pd.to_datetime(X_train["WeekID"]).dt.year
-X_test["year"] = pd.to_datetime(X_test["WeekID"]).dt.year
 ```
 
+The `year` feature is extracted from `WeekID` during data cleaning using `scripts/clean_split_data.py`.
 ```{python}
 numeric_features = [
     "danceability", "energy", "valence", "loudness", "tempo",
