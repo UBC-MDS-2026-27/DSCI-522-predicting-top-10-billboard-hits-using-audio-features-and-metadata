@@ -117,9 +117,7 @@ def main(training_data, output_dir, seed):
     )
 
     # Baseline: always predicts the most common class (Not Top 10)
-    dummy_pipe = make_pipeline(
-        preprocessor, DummyClassifier(strategy="most_frequent")
-    )
+    dummy_pipe = make_pipeline(preprocessor, DummyClassifier(strategy="most_frequent"))
     cv_dummy = cross_validate(
         dummy_pipe, X_train, y_train, cv=5, scoring=SCORING, return_train_score=True
     )
