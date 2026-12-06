@@ -172,7 +172,6 @@ def main(input_dir, output_dir, seed):
     )
 
     # Drop unused columns in df_final
-    df_final.info()
     df_final = df_final.drop(columns=["index_x", "Instance", "index_y"])
 
     df_final = (
@@ -180,17 +179,6 @@ def main(input_dir, output_dir, seed):
         .sort_values("WeekID")
         .drop_duplicates(subset=["Song", "Performer"], keep="last")
     )
-
-    # Make sure none of the song/performer results are duplicated
-    dupe_counts = (
-        df_final.groupby(["Song", "Performer"])
-        .size()
-        .reset_index(name="count")
-        .query("count > 1")
-        .sort_values("count", ascending=False)
-    )
-
-    print(dupe_counts)
 
     # Keep one genre per song
     df_final["primary_genre"] = df_final["spotify_genre"].apply(first_genre)
