@@ -64,7 +64,7 @@ We use the “Billboard Hot Weekly Charts” dataset on Kaggle (The Devastator 2
 - **Hot Stuff** records each song's position on the Billboard Hot 100 for every week since 1958.
 - **Hot 100 Audio Features** records Spotify audio features and genre for songs on the chart.
 
-The download code below fetches both files with the `kagglehub` package and saves them to `data/raw/`. We join the files on song title and performer, keeping songs found in both. Each song is kept once, using the week it reached its peak position. We then drop unused columns and rows with missing values, and save the result to `data/processed/`.
+The `scripts/download_data.py` script downloads both files with the `kagglehub` package and saves them to `data/raw/`. We join the files on song title and performer, keeping songs found in both. Each song is kept once, using the week it reached its peak position. We then drop unused columns and rows with missing values, and save the result to `data/processed/`.
 
 After cleaning, each row is one song, and the data has 24,074 songs. The target is whether a song reached the Top 10: a song is “Top 10” if its peak position was 10 or lower, and “Not Top 10” otherwise. The predictors are:
 
@@ -73,21 +73,9 @@ After cleaning, each row is one song, and the data has 24,074 songs. The target 
 - primary genre: the first genre listed for the song;
 - explicit content: whether the track is marked explicit.
 
-```{python}
-## Data Download
-dataset = "thedevastator/billboard-hot-100-audio-features"
-files = ["Hot Stuff.csv", "Hot 100 Audio Features.csv"]
-
-for name in files:
-    downloaded = kagglehub.dataset_download(dataset, name)
-    with open(downloaded, "rb") as src, open("../data/raw/" + name, "wb") as dst:
-        dst.write(src.read())
-
-```
-
 The raw datasets are read and validated using `scripts/clean_split_data.py`.
 
-The code above was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
+The code in `scripts/download_data.py` was reviewed and designed with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
 
 ### Drop unused data and process data
 
@@ -170,45 +158,14 @@ The code in `scripts/eda.py` that creates Table 2 and Figures 1 and 2 was review
 ### Test set evaluation
 
 ```{python}
-dummy_pipe.fit(X_train, y_train)
-
-models = {
-    "Dummy (most frequent)": dummy_pipe,
-    "Logistic regression (tuned)": search.best_estimator_,
-}
-
-rows = {}
-for name, model in models.items():
-    y_pred = model.predict(X_test)
-    rows[name] = {
-        "Accuracy":  accuracy_score(y_test, y_pred),
-        "Precision": precision_score(y_test, y_pred, zero_division=0),
-        "Recall":    recall_score(y_test, y_pred),
-        "F1":        f1_score(y_test, y_pred),
-    }
-
-table3 = pd.DataFrame(rows).T.round(3)
-table3
+pd.read_csv("../results/tables/test_scores.csv", index_col=0)
 ```
 
 *Table 3: Test set performance of the baseline and tuned logistic regression models.*
 
-```{python}
-fig, ax = plt.subplots(figsize=(5, 4))
-ConfusionMatrixDisplay.from_estimator(
-    search.best_estimator_, X_test, y_test,
-    display_labels=["Not Top 10", "Top 10"],
-    cmap="Blues", ax=ax,
-)
-ax.set_xlabel("Predicted outcome")
-ax.set_ylabel("Actual outcome")
-plt.tight_layout()
-plt.show()
-```
+![Figure 3: Confusion matrix of the tuned logistic regression on the test set.](../results/figures/confusion_matrix.png)
 
-*Figure 3: Confusion matrix of the tuned logistic regression on the test set.*
-
-The code above was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
+The code in `scripts/evaluate_model.py` that creates Table 3 and Figure 3 was reviewed and designed with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
 
 
 ### Modelling Results
