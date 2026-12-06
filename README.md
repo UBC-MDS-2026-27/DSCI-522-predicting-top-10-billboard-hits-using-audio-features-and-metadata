@@ -134,8 +134,8 @@ The cross-validation results are saved in `results/tables/`, and the fitted mode
 
 Run the model evaluation script:
 
-```         
-docker compose run --rm analysis-env uv run python scripts/evaluate_model.py --testing-data data/processed/df_final_test.csv --model-dir results/models --output-dir results
+``` bash
+docker compose run --rm analysis-env uv run python scripts/evaluate_model.py --test-data data/processed/df_final_test.csv --dummy-model results/models/dummy_pipeline.pickle --best-model results/models/logreg_pipeline.pickle --write-to results
 ```
 
 This script loads the fitted baseline and logistic regression models and evaluates their performance on the held-out test dataset.
@@ -206,4 +206,4 @@ Generative AI tools were used to assist with various aspects of the project's do
 
 - ChatGPT (OpenAI) was used to help draft and organize project documentation, including the README.
 
-- Claude (Anthropic) was used to assist with reviewing and designing portions of the data download code.
+- Claude (Anthropic) was used to assist with reviewing and designing portions of the data download code and analysis code.
