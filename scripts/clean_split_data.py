@@ -10,11 +10,11 @@ import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
 
-
 # Existing genre function from Milestone 2.
 # Reviewed and designed by Claude. Anthropic. (2026).
 # Claude (Opus 5.5 version) [Large language model].
 # https://claude.ai
+
 
 def first_genre(val):
     # if the column is empty/null/none, it returns NaN
@@ -77,17 +77,11 @@ def main(input_dir, output_dir, seed):
             raise ValueError(f"Not a CSV file: {file}")
 
     df1 = pd.read_csv(
-        file1,
-        compression="zip",
-        encoding="latin1",
-        skip_blank_lines=False
+        file1, compression="zip", encoding="latin1", skip_blank_lines=False
     )
 
     df2 = pd.read_csv(
-        file2,
-        compression="zip",
-        encoding="latin1",
-        skip_blank_lines=False
+        file2, compression="zip", encoding="latin1", skip_blank_lines=False
     )
 
     print("Check 1 passed: CSV files are readable.")
@@ -104,7 +98,7 @@ def main(input_dir, output_dir, seed):
         "Peak Position",
         "Previous Week Position",
         "Weeks on Chart",
-        "Instance"
+        "Instance",
     ]
 
     required_df2 = [
@@ -130,7 +124,7 @@ def main(input_dir, output_dir, seed):
         "acousticness",
         "speechiness",
         "instrumentalness",
-        "liveness"
+        "liveness",
     ]
 
     schema1 = pa.DataFrameSchema(
@@ -174,14 +168,12 @@ def main(input_dir, output_dir, seed):
         df2,
         left_on=["Song", "Performer"],
         right_on=["Song", "Performer"],
-        how="inner"
+        how="inner",
     )
 
     # Drop unused columns in df_final
     df_final.info()
-    df_final = df_final.drop(
-        columns=["index_x", "Instance", "index_y"]
-    )
+    df_final = df_final.drop(columns=["index_x", "Instance", "index_y"])
 
     df_final = (
         df_final[df_final["Week Position"] == df_final["Peak Position"]]
@@ -204,9 +196,7 @@ def main(input_dir, output_dir, seed):
     df_final["primary_genre"] = df_final["spotify_genre"].apply(first_genre)
 
     # Drop unused columns
-    df_final = df_final.drop(
-        columns=["Previous Week Position", "spotify_genre"]
-    )
+    df_final = df_final.drop(columns=["Previous Week Position", "spotify_genre"])
 
     # Drop rows with missing values
     df_final = df_final.dropna()
@@ -217,29 +207,69 @@ def main(input_dir, output_dir, seed):
     # Release era: year of the song's peak chart week
     df_final["year"] = pd.to_datetime(df_final["WeekID"]).dt.year
 
+    # Check 6: No duplicate songs (the same song + performer appears only once)
+    duplicate_schema = pa.DataFrameSchema(unique=["Song", "Performer"])
+    duplicate_schema.validate(df_final)
+    print("Check 6 passed: no duplicate songs.")
+
     # Save the processed dataset
-    df_final.to_csv(
-        output_dir / "df_final_cleaned.csv",
-        index=False
-    )
+    df_final.to_csv(output_dir / "df_final_cleaned.csv", index=False)
 
     # Split into train and test sets
-    train_df, test_df = train_test_split(
-        df_final,
-        test_size=0.3,
-        random_state=seed
+    train_df, test_df = train_test_split(df_final, test_size=0.3, random_state=seed)
+
+    # Checks 10 and 11 use the training data only, so no test data leaks in
+    numeric_features = [
+        "danceability",
+        "energy",
+        "valence",
+        "loudness",
+        "tempo",
+        "acousticness",
+        "speechiness",
+        "instrumentalness",
+        "liveness",
+        "spotify_track_duration_ms",
+        "year",
+    ]
+
+    # Check 10: No feature has a correlation above 0.9 with the target
+    def no_strong_target_correlation(df):
+        correlations = df[numeric_features].corrwith(df["top_10"]).abs()
+        return correlations.max() < 0.9
+
+    target_corr_schema = pa.DataFrameSchema(
+        checks=[
+            pa.Check(
+                no_strong_target_correlation,
+                error="A feature has a correlation above 0.9 with top_10",
+            )
+        ]
     )
+    target_corr_schema.validate(train_df)
+    print("Check 10 passed: no feature is too strongly correlated with top_10.")
+
+    # Check 11: No two features have a correlation above 0.9 with each other
+    def no_strong_feature_correlation(df):
+        correlations = df[numeric_features].corr().abs().to_numpy(copy=True)
+        np.fill_diagonal(correlations, 0)
+        return correlations.max() < 0.9
+
+    feature_corr_schema = pa.DataFrameSchema(
+        checks=[
+            pa.Check(
+                no_strong_feature_correlation,
+                error="Two features have a correlation above 0.9",
+            )
+        ]
+    )
+    feature_corr_schema.validate(train_df)
+    print("Check 11 passed: no two features are too strongly correlated.")
 
     # Save training and testing datasets
-    train_df.to_csv(
-        output_dir / "df_final_train.csv",
-        index=False
-    )
+    train_df.to_csv(output_dir / "df_final_train.csv", index=False)
 
-    test_df.to_csv(
-        output_dir / "df_final_test.csv",
-        index=False
-    )
+    test_df.to_csv(output_dir / "df_final_test.csv", index=False)
 
     print("Data cleaning and splitting completed successfully.")
     print(f"Cleaned dataset: {len(df_final)} rows")
