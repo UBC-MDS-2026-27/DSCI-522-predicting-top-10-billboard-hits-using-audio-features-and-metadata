@@ -4,6 +4,7 @@ author: "Nitpreet Bamra, Eshadhi Bogoda, Jack Liu, James Wang"
 date: "2026-11-18"
 format:
   html:
+    toc: true
     embed-resources: true
     include-in-header:
       text: |
@@ -11,6 +12,8 @@ format:
           #title-block-header, .quarto-title { text-align: center; }
           .quarto-title-meta { justify-content: center; }
         </style>
+execute:
+  echo: false
 ---
 
 
