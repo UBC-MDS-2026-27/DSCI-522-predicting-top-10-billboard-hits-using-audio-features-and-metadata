@@ -53,7 +53,8 @@ results/tables/test_scores.csv \
 results/figures/confusion_matrix.png &: data/processed/df_final_test.csv \
 		results/models/dummy_pipeline.pickle \
 		results/models/logreg_pipeline.pickle \
-		scripts/evaluate_model.py
+		scripts/evaluate_model.py \
+		src/score_model.py
 	uv run python scripts/evaluate_model.py \
 		--test-data data/processed/df_final_test.csv \
 		--dummy-model results/models/dummy_pipeline.pickle \

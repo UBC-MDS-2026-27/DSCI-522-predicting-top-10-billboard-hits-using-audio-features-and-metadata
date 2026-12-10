@@ -3,18 +3,16 @@
 # Saves a table of test scores (Table 3) and a confusion matrix (Figure 3).
 
 import os
+import sys
 import pickle
 
 import click
 import matplotlib.pyplot as plt
 import pandas as pd
-from sklearn.metrics import (
-    ConfusionMatrixDisplay,
-    accuracy_score,
-    f1_score,
-    precision_score,
-    recall_score,
-)
+from sklearn.metrics import ConfusionMatrixDisplay
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.score_model import score_model
 
 
 @click.command()
@@ -61,12 +59,7 @@ def main(test_data, dummy_model, best_model, write_to):
     rows = {}
     for name, model in models.items():
         y_pred = model.predict(X_test)
-        rows[name] = {
-            "Accuracy": accuracy_score(y_test, y_pred),
-            "Precision": precision_score(y_test, y_pred, zero_division=0),
-            "Recall": recall_score(y_test, y_pred),
-            "F1": f1_score(y_test, y_pred),
-        }
+        rows[name] = score_model(y_test, y_pred)
     table3 = pd.DataFrame(rows).T.round(3)
 
     os.makedirs(os.path.join(write_to, "tables"), exist_ok=True)
