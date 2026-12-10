@@ -61,7 +61,7 @@ results/figures/confusion_matrix.png &: data/processed/df_final_test.csv \
 		--write-to results
 
 # 6. Render the report. It rebuilds whenever the .qmd, a figure or a table changes.
-analysis/billboard-top-10-prediction.html: analysis/billboard-top-10-prediction.qmd \
+analysis/billboard-top-10-prediction.html: analysis/billboard-top-10-prediction.qmd analysis/references.bib \
 		$(FIGURES) $(TABLES)
 	uv run quarto render analysis/billboard-top-10-prediction.qmd
 
