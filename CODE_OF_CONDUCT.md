@@ -48,6 +48,8 @@ Sensitive incidents should not be reported through public GitHub issues. Retalia
 
 ## Enforcement and Consequences
 
+Reports can be sent privately to **Nitpreet Bamra** at [nitpreet@student.ubc.ca](mailto:nitpreet@student.ubc.ca). If the report involves this person, contact another Group 25 member or the DSCI 522 teaching team instead.
+
 Group 25 members will review reported incidents, consider the available evidence, and determine appropriate actions based on the severity of the violation.
 
 Consequences may include:
