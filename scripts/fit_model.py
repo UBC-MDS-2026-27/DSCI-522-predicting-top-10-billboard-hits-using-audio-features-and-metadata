@@ -5,7 +5,7 @@
 # both fitted models as .pickle files.
 #
 # Usage:
-# python scripts/fit_model.py --training-data data/processed/df_final_train.csv --output-dir results --seed 522
+# python scripts/fit_model.py --training-data data/processed/df_final_train.csv --output-dir results --seed 552
 
 import pickle
 from pathlib import Path
@@ -57,7 +57,7 @@ SCORING = ["accuracy", "precision", "recall", "f1"]
 @click.option(
     "--seed",
     type=int,
-    default=522,
+    default=552,
     show_default=True,
     help="Random seed for the logistic regression.",
 )

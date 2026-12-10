@@ -47,7 +47,7 @@ results/models/logreg_pipeline.pickle &: data/processed/df_final_train.csv scrip
 	uv run python scripts/fit_model.py \
 		--training-data data/processed/df_final_train.csv \
 		--output-dir results \
-		--seed 522
+		--seed 552
 
 # 5. Score both models on the test set: Table 3 and Figure 3
 results/tables/test_scores.csv \
