@@ -34,7 +34,8 @@ data/processed/df_final_test.csv &: data/raw/Hot\ Stuff.csv \
 # 3. Exploratory data analysis: Table 2, Figure 1 and Figure 2
 results/tables/eda_audio_feature_means.csv \
 results/figures/eda_class_balance.png \
-results/figures/eda_danceability_density.png &: data/processed/df_final_train.csv scripts/eda.py
+results/figures/eda_danceability_density.png &: data/processed/df_final_train.csv scripts/eda.py \
+		src/summarize_features_by_class.py
 	uv run python scripts/eda.py \
 		--training-data data/processed/df_final_train.csv \
 		--output-dir results
