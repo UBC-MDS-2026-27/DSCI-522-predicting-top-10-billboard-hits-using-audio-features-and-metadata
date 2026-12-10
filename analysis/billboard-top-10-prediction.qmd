@@ -139,7 +139,10 @@ The code in `scripts/eda.py` that creates Table 2 and Figures 1 and 2 was review
 ### Test set evaluation
 
 ```{python}
-pd.read_csv("../results/tables/test_scores.csv", index_col=0)
+test_scores = pd.read_csv("../results/tables/test_scores.csv", index_col=0)
+lr = test_scores.loc["Logistic regression (tuned)"]
+dummy = test_scores.loc["Dummy (most frequent)"]
+test_scores
 ```
 
 *Table 3: Test set performance of the baseline and tuned logistic regression models.*
@@ -153,7 +156,7 @@ The code in `scripts/evaluate_model.py` that creates Table 3 and Figure 3 was re
 
 Table 1 shows the cross-validation results. The baseline has a high accuracy (0.877) but an F1 score of 0, because it never predicts a Top 10 song. The tuned logistic regression (C = 0.1, balanced class weights) reached an F1 score of 0.277. It found about 65% of Top 10 songs (recall of 0.648), but only about 18% of its predicted hits were correct (precision of 0.176).
 
-On the test set (Table 3), the tuned logistic regression reached an F1 score of 0.268, with a recall of 0.65 and a precision of 0.169. These scores are very close to the cross-validation scores in Table 1 (F1 of 0.277), which suggests the cross-validation results were a reliable estimate of how the model performs on new songs. The confusion matrix in Figure 3 shows the same pattern: the model correctly identifies most of the songs that reached the Top 10, but it also predicts many songs as hits that did not make it, which is why its precision is low.
+On the test set (Table 3), the tuned logistic regression reached an F1 score of `{python} f"{lr['F1']:.3f}"`, with a recall of `{python} f"{lr['Recall']:.3f}"` and a precision of `{python} f"{lr['Precision']:.3f}"`. Accuracy is the share of all test songs the model labelled correctly, whether or not they reached the Top 10. The tuned model's accuracy (`{python} f"{lr['Accuracy']:.1%}"`) is lower than the baseline's (`{python} f"{dummy['Accuracy']:.1%}"`), but only because the baseline calls every song "Not Top 10": that is right for most songs, yet it never finds a single hit. Precision is the share of predicted hits that were real hits. The model's precision of `{python} f"{lr['Precision']:.3f}"` means that when the model predicts a song will reach the Top 10, it is right only about 1 time in `{python} f"{round(1 / lr['Precision'])}"`. These scores are very close to the cross-validation scores in Table 1 (F1 of 0.277), which suggests the cross-validation results were a reliable estimate of how the model performs on new songs. The confusion matrix in Figure 3 shows the same pattern: the model correctly identifies most of the songs that reached the Top 10, but it also predicts many songs as hits that did not make it, which is why its precision is low.
 
 Overall, the model does better than the baseline, but the audio features, genre and era only give a weak signal for predicting Top 10 hits.
 
