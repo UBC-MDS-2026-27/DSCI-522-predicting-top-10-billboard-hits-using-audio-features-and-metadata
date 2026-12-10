@@ -151,3 +151,13 @@ Generative AI tools were used to assist with various aspects of the project's do
 - ChatGPT (OpenAI) was used to help draft and organize project documentation, including the README.
 
 - Claude (Anthropic) was used to assist with reviewing and designing portions of the data download code and analysis code.
+
+## References
+
+Castillo, Jaime Ramírez, M. Julia Flores, and Philippe Leray. 2024. "Predicting Spotify Audio Features from Last.fm Tags." *Multimedia Tools and Applications* 83 (16): 48311–48330. https://doi.org/10.1007/s11042-023-17160-5.
+
+He, Haibo, and Edwardo A. Garcia. 2009. "Learning from Imbalanced Data." *IEEE Transactions on Knowledge and Data Engineering* 21 (9): 1263–1284. https://doi.org/10.1109/TKDE.2008.239.
+
+Miller, Sean. 2023. "Billboard Hot 100 Weekly Charts with Spotify Audio Features." data.world. https://data.world/kcmillersean.
+
+The Devastator. 2023. "Billboard Hot Weekly Charts: Billboard Hot 100 Weekly Charts with Spotify Audio Features." Kaggle. https://www.kaggle.com/datasets/thedevastator/billboard-hot-100-audio-features.
