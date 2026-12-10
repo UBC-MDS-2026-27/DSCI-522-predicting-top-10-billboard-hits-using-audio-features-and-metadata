@@ -24,7 +24,8 @@ data/raw/Hot\ Stuff.csv data/raw/Hot\ 100\ Audio\ Features.csv &: scripts/downlo
 data/processed/df_final_cleaned.csv \
 data/processed/df_final_train.csv \
 data/processed/df_final_test.csv &: data/raw/Hot\ Stuff.csv \
-		data/raw/Hot\ 100\ Audio\ Features.csv scripts/clean_split_data.py
+		data/raw/Hot\ 100\ Audio\ Features.csv scripts/clean_split_data.py \
+		src/check_correlations.py
 	uv run python scripts/clean_split_data.py \
 		--input-dir data/raw \
 		--output-dir data/processed \
@@ -53,7 +54,8 @@ results/tables/test_scores.csv \
 results/figures/confusion_matrix.png &: data/processed/df_final_test.csv \
 		results/models/dummy_pipeline.pickle \
 		results/models/logreg_pipeline.pickle \
-		scripts/evaluate_model.py
+		scripts/evaluate_model.py \
+		src/score_model.py
 	uv run python scripts/evaluate_model.py \
 		--test-data data/processed/df_final_test.csv \
 		--dummy-model results/models/dummy_pipeline.pickle \
@@ -61,7 +63,7 @@ results/figures/confusion_matrix.png &: data/processed/df_final_test.csv \
 		--write-to results
 
 # 6. Render the report. It rebuilds whenever the .qmd, a figure or a table changes.
-analysis/billboard-top-10-prediction.html: analysis/billboard-top-10-prediction.qmd \
+analysis/billboard-top-10-prediction.html: analysis/billboard-top-10-prediction.qmd analysis/references.bib \
 		$(FIGURES) $(TABLES)
 	uv run quarto render analysis/billboard-top-10-prediction.qmd
 
