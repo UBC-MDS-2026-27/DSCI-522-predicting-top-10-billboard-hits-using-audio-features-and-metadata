@@ -1,6 +1,8 @@
 # Reads, validates, cleans and merges the raw Billboard datasets.
 # Saves the cleaned, training and testing datasets.
 
+import os
+import sys
 from pathlib import Path
 
 import ast
@@ -9,6 +11,9 @@ import numpy as np
 import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.check_correlations import check_correlations
 
 # Existing genre function from Milestone 2.
 # Reviewed and designed by Claude. Anthropic. (2026).
@@ -221,38 +226,10 @@ def main(input_dir, output_dir, seed):
         "year",
     ]
 
-    # Check 10: No feature has a correlation above 0.9 with the target
-    def no_strong_target_correlation(df):
-        correlations = df[numeric_features].corrwith(df["top_10"]).abs()
-        return correlations.max() < 0.9
-
-    target_corr_schema = pa.DataFrameSchema(
-        checks=[
-            pa.Check(
-                no_strong_target_correlation,
-                error="A feature has a correlation above 0.9 with top_10",
-            )
-        ]
-    )
-    target_corr_schema.validate(train_df)
-    print("Check 10 passed: no feature is too strongly correlated with top_10.")
-
-    # Check 11: No two features have a correlation above 0.9 with each other
-    def no_strong_feature_correlation(df):
-        correlations = df[numeric_features].corr().abs().to_numpy(copy=True)
-        np.fill_diagonal(correlations, 0)
-        return correlations.max() < 0.9
-
-    feature_corr_schema = pa.DataFrameSchema(
-        checks=[
-            pa.Check(
-                no_strong_feature_correlation,
-                error="Two features have a correlation above 0.9",
-            )
-        ]
-    )
-    feature_corr_schema.validate(train_df)
-    print("Check 11 passed: no two features are too strongly correlated.")
+    # Check 10: No feature has a correlation of 0.9 or more with the target
+    # Check 11: No two features have a correlation of 0.9 or more with each other
+    check_correlations(train_df, numeric_features, "top_10", threshold=0.9)
+    print("Checks 10 and 11 passed: no correlations of 0.9 or more.")
 
     # Save training and testing datasets
     train_df.to_csv(output_dir / "df_final_train.csv", index=False)

@@ -102,6 +102,16 @@ This removes the downloaded and processed data, the figures, tables and models i
 
 The temporary Docker containers are removed automatically after each command finishes, so no additional cleanup is required.
 
+#### 7: Run the Tests
+
+From the root directory of the repository, run the following command to run the tests for the functions in `src/`:
+
+``` bash
+docker compose run --rm analysis-env uv run python -m pytest
+```
+
+The tests are in the `tests/` folder. All tests should pass.
+
 ## Dependencies
 
 Git and Docker Desktop are required to reproduce this analysis.
