@@ -11,12 +11,17 @@
 # Checks:
 # the script checks value tanges and class balancs before creating an output
 
+import os
+import sys
 from pathlib import Path
 
 import altair as alt
 import click
 import pandas as pd
 import pandera.pandas as pa
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.summarize_features_by_class import summarize_features_by_class
 
 alt.data_transformers.disable_max_rows()
 
@@ -82,14 +87,11 @@ def main(training_data, output_dir):
     top_10_labels = train_df["top_10"].map({0: "Not Top 10", 1: "Top 10"})
 
     # Table 2: average audio feature values for Top 10 vs. non-Top 10 songs
-    table_2 = (
-        train_df.groupby("top_10")[
-            ["danceability", "energy", "valence", "loudness", "tempo"]
-        ]
-        .mean()
-        .round(2)
+    table_2 = summarize_features_by_class(
+        train_df,
+        target="top_10",
+        features=["danceability", "energy", "valence", "loudness", "tempo"],
     )
-    table_2.insert(0, "Number of songs", train_df["top_10"].value_counts().sort_index())
     table_2.index = ["Not Top 10", "Top 10"]
     table_2.columns = [
         "Number of songs",
