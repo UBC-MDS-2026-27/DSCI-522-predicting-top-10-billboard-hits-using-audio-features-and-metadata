@@ -11,14 +11,15 @@
 - **TA, Milestone 1:** The report did not explain what accuracy and precision mean. Explained both in plain words in the test set results, including why the baseline has a higher accuracy, and replaced the typed values with inline code. ([#139](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/139))
 
 - **Peer review (reviewer: @delaneywoods):** Code (`import pandas as pd`) was visible at the top of the published report, and the heading said "Author" instead of "Authors". Listed each author separately with their affiliation so the heading shows "Authors", and re-rendered the published report so no code is shown. ([#154](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/154), [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/26#issuecomment-7564351525))
+
 - **TA, Milestone 1:** The narration of the methods and metric choices was not clear, and the metrics were not explained in plain words. Added clearer explanation of precision, recall and the F1 score, with an example to the Modelling Methods section of the report and explained why we chose the model by F1 score instead of accuracy.
   
-  ([#150](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/#150))
+  ([#150](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/150))
 
 - **Peer review (reviewer: @leonwiki25-web):** The report listed only the authors' names, without their affiliations. Added each author's affiliation (UBC Master of Data Science) to the report's title block, which now shows the label "Authors".
 
-  ([#163](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/#163))
+  ([#163](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/163))
 
 - **Peer review (reviewer: @leonwiki25-web):** Several subsections under Methods overlapped in describing the data cleaning process. Combined the six cleaning and splitting subsections into one "Data cleaning and splitting" subsection that describes merging, deduplication, genre selection, target creation and the 70/30 train/test split once, in order.
 
-  ([#162](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/#162))
+  ([#162](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/162))
