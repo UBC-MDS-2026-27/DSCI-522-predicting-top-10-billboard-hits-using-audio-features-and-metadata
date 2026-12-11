@@ -5,42 +5,14 @@ import os
 import sys
 from pathlib import Path
 
-import ast
 import click
-import numpy as np
 import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from src.check_correlations import check_correlations
-
-# Existing genre function from Milestone 2.
-# Reviewed and designed by Claude. Anthropic. (2026).
-# Claude (Opus 5.5 version) [Large language model].
-# https://claude.ai
-
-
-def first_genre(val):
-    # if the column is empty/null/none, it returns NaN
-    if pd.isna(val):
-        return np.nan
-    # real list/tuple already
-    if isinstance(val, (list, tuple)):
-        return val[0] if len(val) else np.nan
-    # try to parse string like "['dance pop','pop']" or '["dance pop","pop"]'
-    s = str(val).strip()
-    try:
-        parsed = ast.literal_eval(s)
-        if isinstance(parsed, (list, tuple)) and parsed:
-            return parsed[0]
-    except Exception:
-        pass
-    # if it's a comma-separated string, take the first part
-    if "," in s:
-        return s.split(",")[0].strip().strip("'").strip('"')
-    # otherwise just return as-is
-    return s
+from src.first_genre import first_genre
 
 
 @click.command()
