@@ -55,6 +55,7 @@ dummy = test_scores.loc["Dummy (most frequent)"]
 ```
 
 ## Summary
+
 This project investigates whether a song's audio features, genre, and release era can predict whether a Billboard Hot 100 song reaches the Top 10. Using historical Billboard chart data and Spotify audio features obtained from Kaggle, we developed a logistic regression classification model and compared its performance against a baseline model. Our tuned logistic regression model achieved an accuracy of `{python} f"{lr['Accuracy']:.1%}"`, recall of `{python} f"{lr['Recall']:.1%}"`, precision of `{python} f"{lr['Precision']:.1%}"`, and F1-score of `{python} f"{lr['F1']:.3f}"` on the held-out test set. Although the model correctly identified approximately `{python} f"{lr['Recall']:.0%}"` of Top 10 songs, its low precision indicates that many songs predicted to reach the Top 10 did not actually do so. However, the baseline model achieved a higher accuracy of `{python} f"{dummy['Accuracy']:.1%}"` but failed to identify any Top 10 songs. These findings suggest that audio features, genre, and release era provide limited predictive information about chart success. The imbalance between Top 10 and non-Top 10 songs, along with the model's high number of false positives, are important limitations. Overall, the model is not yet reliable enough for predicting Top 10 chart success in practice.
 
 ## Introduction
@@ -101,21 +102,17 @@ We used all eleven audio and era features as numeric features (imputed with the 
 
 We used a `DummyClassifier` that always predicts the most common class (Not Top 10) as a baseline.
 
-### Logistic regression
+### Modelling Methods
+
+In our analysis, we chose to compare a baseline dummy model to a logistic regression model. Our dummy model learns the most common target class within our data and always predicts that class (Not Top 10), which represents a model that does not learn any useful statistical patterns from the data. The main model we chose for this analysis is the logistic regression model, which predicts either a positive (Top 10) or negative (Not Top 10) class using learned patterns from the data.
+
+We tuned the logistic regression using a grid search with 5-fold cross-validation, trying different values of the regularization strength C (0.001 to 1,000) and either no class weighting or balanced class weights. Since only about `{python} f"{pct_top10:.0%}"` of songs reached the Top 10, we chose the model with the best F1 score instead of the best accuracy. This is because the F1 score combines precision and recall into a single number. Precision looks at the songs the model picked as hits and asks how many of them really reached the Top 10. Recall looks at the songs that really reached the Top 10 and asks how many of them the model picked. For example, if 100 songs were real hits and the model picked 200 songs, 60 of which were real hits, its precision would be 30% (60 out of 200) and its recall would be 60% (60 out of 100). A model only gets a high F1 score if it does well on both, so it cannot score well by simply predicting that no song will be a hit. Accuracy, on the other hand, can be high even for a model that predicts that no song is a hit, because most songs are not hits (see the class balance in @fig-class-balance). For that reason, we did not use accuracy to choose the model.
 
 ```{python}
 #| label: tbl-cv-scores
 #| tbl-cap: Mean 5-fold cross-validation scores for the baseline and tuned logistic regression.
 pd.read_csv("../results/tables/model_cv_scores.csv", index_col=0)
 ```
-
-The code in `scripts/fit_model.py` was reviewed and designed by Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
-
-### Modelling Methods
-
-In our analysis, we chose to compare a baseline dummy model to a logistic regression model. Our dummy model learns the most common target class within our data and always predicts that class (Not Top 10), which represents a model that does not learn any useful statistical patterns from the data. The main model we chose for this analysis is the logistic regression model, which predicts either a positive (Top 10) or negative (Not Top 10) class using learned patterns from the data.
-
-We tuned the logistic regression using a grid search with 5-fold cross-validation, trying different values of the regularization strength C (0.001 to 1,000) and either no class weighting or balanced class weights. Since only about `{python} f"{pct_top10:.0%}"` of songs reached the Top 10, we chose the model with the best F1 score instead of the best accuracy. This is because the F1 score combines precision and recall into a single number. Precision looks at the songs the model picked as hits and asks how many of them really reached the Top 10. Recall looks at the songs that really reached the Top 10 and asks how many of them the model picked. For example, if 100 songs were real hits and the model picked 200 songs, 60 of which were real hits, its precision would be 30% (60 out of 200) and its recall would be 60% (60 out of 100). A model only gets a high F1 score if it does well on both, so it cannot score well by simply predicting that no song will be a hit. Accuracy, on the other hand, can be high even for a model that predicts that no song is a hit, because most songs are not hits (see the class balance in @fig-class-balance). For that reason, we did not use accuracy to choose the model.
 
 ## Results & Discussion
 
@@ -141,9 +138,6 @@ pd.read_csv("../results/tables/eda_audio_feature_means.csv", index_col=0)
 
 Overall, the EDA suggests that no single audio feature strongly distinguishes Top 10 songs from other songs. Therefore, we should use all the audio features (danceability, energy, valence, loudness, tempo, acousticness, speechiness, instrumentalness, liveness, duration and explicit content) while including the other features primary genre and era as well. We shouldn't include peak position, week position, weeks on chart or Spotify popularity because these features give the model information about the target. This would make the model look more accurate than it really is, since it would not have this information when predicting a new song.
 
-
-The code in `scripts/eda.py` that creates @tbl-feature-means, @fig-class-balance and @fig-danceability was reviewed and designed with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
-
 ### Test set evaluation
 
 ```{python}
@@ -154,9 +148,6 @@ test_scores
 
 ![Confusion matrix of the tuned logistic regression on the test set.](../results/figures/confusion_matrix.png){#fig-confusion-matrix width=60%}
 
-The code in `scripts/evaluate_model.py` that creates @tbl-test-scores and @fig-confusion-matrix was reviewed and designed with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
-
-
 ### Modelling Results
 
 @tbl-cv-scores shows the cross-validation results. The baseline has a high accuracy (`{python} f"{cv_dummy['Accuracy']:.3f}"`) but an F1 score of 0, because it never predicts a Top 10 song. The tuned logistic regression (with balanced class weights) reached an F1 score of `{python} f"{cv_lr['F1']:.3f}"`. It found about `{python} f"{cv_lr['Recall']:.0%}"` of Top 10 songs (recall of `{python} f"{cv_lr['Recall']:.3f}"`), but only about `{python} f"{cv_lr['Precision']:.0%}"` of its predicted hits were correct (precision of `{python} f"{cv_lr['Precision']:.3f}"`).
@@ -165,13 +156,28 @@ On the test set (@tbl-test-scores), the tuned logistic regression reached an F1 
 
 Overall, the model does better than the baseline, but the audio features, genre and era only give a weak signal for predicting Top 10 hits.
 
-The text above was drafted with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
-
 ### Discussion
 
 Our results suggest that a song’s audio features, genre and release era can predict whether it reaches the Top 10 only to a limited extent. The tuned logistic regression identified about two thirds of Top 10 songs on the test set, but most songs it predicted as hits did not actually reach the Top 10 so it would not be reliable enough for record labels or streaming services to base investment decisions on. These findings are in line with our exploratory data analysis, which showed only small differences in audio features between Top 10 and non-Top 10 songs. Our analysis is also limited by the small share of Top 10 songs (about `{python} f"{pct_top10:.0%}"`), the use of the peak chart year as an approximation of release era, the use of only one genre per song, and a single train/test split.
 
 Based on these results, future models could include additional information that is not captured by a song’s sound, such as marketing and promotion data and the artist’s existing popularity (for example, their previous chart success). Future work could also test whether models that capture interactions between features, such as a random forest, lead to better predictions.
+
+## Generative AI Usage
+
+Claude was used to assist with the following components
+of the analysis:
+
+- Reviewing and designing the code in `scripts/download_data.py`.
+- Reviewing and designing the code in `scripts/fit_model.py`.
+- Reviewing and designing the code in `scripts/eda.py`
+  that creates @tbl-feature-means, @fig-class-balance,
+  and @fig-danceability.
+- Reviewing and designing the code in `scripts/evaluate_model.py`
+  that creates @tbl-test-scores and @fig-confusion-matrix.
+- Drafting portions of the analysis report.
+
+Anthropic. (2026). Claude (Opus 5.5 version)
+[Large language model]. https://claude.ai
 
 ## References
 
