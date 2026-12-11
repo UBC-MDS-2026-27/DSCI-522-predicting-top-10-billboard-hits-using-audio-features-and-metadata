@@ -3,16 +3,16 @@ title: "Predicting Top 10 Billboard Hits Using Audio Features and Metadata"
 author:
   - name: Nitpreet Bamra
     affiliations:
-      - name: University of British Columbia
+      - name: "University of British Columbia, MDS program (2026–2027)"
   - name: Eshadhi Bogoda
     affiliations:
-      - name: University of British Columbia
+      - name: "University of British Columbia, MDS program (2026–2027)"
   - name: Jack Liu
     affiliations:
-      - name: University of British Columbia
+      - name: "University of British Columbia, MDS program (2026–2027)"
   - name: James Wang
     affiliations:
-      - name: University of British Columbia
+      - name: "University of British Columbia, MDS program (2026–2027)"
 date: "2026-11-18"
 bibliography: references.bib
 format:
