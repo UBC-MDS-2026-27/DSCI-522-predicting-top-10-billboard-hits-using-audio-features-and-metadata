@@ -158,16 +158,32 @@ For the complete license terms, see LICENSE.md.
 
 Generative AI tools were used to assist with various aspects of the project's documentation and code development.
 
-- ChatGPT (OpenAI) was used to help draft and organize project documentation, including the README.
+- ChatGPT (OpenAI) was used to assist with drafting and organizing project documentation, including the README, LICENSE, and CONTRIBUTING files.
 
-- Claude (Anthropic) was used to assist with reviewing and designing portions of the data download code and analysis code.
+- Claude (Anthropic) was used to assist with reviewing and developing code for data downloading, model training, data visualization, and model evaluation, as well as drafting portions of the analysis report.
+
+**Example Prompts:**
+
+ChatGPT (OpenAI):
+
+- "Help draft the project README."
+
+- "Adapt the LICENSE and CONTRIBUTING files for our project."
+
+Claude (Anthropic):
+
+- "Review the model training and evaluation scripts."
+
+- "Help generate summary tables and visualizations."
+
+All AI-assisted content is subject to review and validation by the authors.
 
 ## References
 
-Castillo, Jaime Ramírez, M. Julia Flores, and Philippe Leray. 2024. "Predicting Spotify Audio Features from Last.fm Tags." *Multimedia Tools and Applications* 83 (16): 48311–48330. https://doi.org/10.1007/s11042-023-17160-5.
+Castillo, Jaime Ramírez, M. Julia Flores, and Philippe Leray. 2024. "Predicting Spotify Audio Features from Last.fm Tags." *Multimedia Tools and Applications* 83 (16): 48311–48330. <https://doi.org/10.1007/s11042-023-17160-5>.
 
-He, Haibo, and Edwardo A. Garcia. 2009. "Learning from Imbalanced Data." *IEEE Transactions on Knowledge and Data Engineering* 21 (9): 1263–1284. https://doi.org/10.1109/TKDE.2008.239.
+He, Haibo, and Edwardo A. Garcia. 2009. "Learning from Imbalanced Data." *IEEE Transactions on Knowledge and Data Engineering* 21 (9): 1263–1284. <https://doi.org/10.1109/TKDE.2008.239>.
 
-Miller, Sean. 2023. "Billboard Hot 100 Weekly Charts with Spotify Audio Features." data.world. https://data.world/kcmillersean.
+Miller, Sean. 2023. "Billboard Hot 100 Weekly Charts with Spotify Audio Features." data.world. <https://data.world/kcmillersean>.
 
-The Devastator. 2023. "Billboard Hot Weekly Charts: Billboard Hot 100 Weekly Charts with Spotify Audio Features." Kaggle. https://www.kaggle.com/datasets/thedevastator/billboard-hot-100-audio-features.
+The Devastator. 2023. "Billboard Hot Weekly Charts: Billboard Hot 100 Weekly Charts with Spotify Audio Features." Kaggle. <https://www.kaggle.com/datasets/thedevastator/billboard-hot-100-audio-features>.
