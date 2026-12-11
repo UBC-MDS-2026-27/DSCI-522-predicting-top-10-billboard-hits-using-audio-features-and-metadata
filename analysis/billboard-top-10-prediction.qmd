@@ -87,33 +87,9 @@ After cleaning, each row is one song, and the data has `{python} f"{n_songs:,}"`
 
 The raw datasets are read and validated using `scripts/clean_split_data.py`.
 
-The code in `scripts/download_data.py` was reviewed and designed with help from Claude. Anthropic. (2026). Claude (Opus 5.5 version) [Large language model]. https://claude.ai
+### Data cleaning
 
-### Drop unused data and process data
-
-The raw datasets are processed using `scripts/clean_split_data.py`, which removes unused columns and merges the two datasets based on song and performer using an inner join.
-
-### Write df_final to a cleaned dataset
-
-The `scripts/clean_split_data.py` script removes unnecessary columns, retains each song at its peak chart position, and checks for duplicate song and performer combinations.
-
-### Keep one genre per song
-
-Each song can have several genres (for example, ['dance pop', 'pop', 'post-teen pop']). We keep only the first one as a single string.
-
-The `scripts/clean_split_data.py` script extracts the first genre for each song and stores it in the `primary_genre` column.
-
-### Drop unused columns
-
-The `scripts/clean_split_data.py` script removes the unused columns `Previous Week Position` and `spotify_genre`, and drops rows containing missing values.
-
-### Save the processed dataset
-
-The `scripts/clean_split_data.py` script creates the binary target variable `top_10`, extracts the year from `WeekID`, and saves the cleaned dataset to `data/processed/df_final_cleaned.csv`.
-
-### Split into train and test sets
-
-The `scripts/clean_split_data.py` script splits the cleaned dataset into 70% training data and 30% testing data using a random seed of 552. The resulting datasets are saved as `data/processed/df_final_train.csv` and `data/processed/df_final_test.csv`, respectively.
+The `scripts/clean_split_data.py` script merges the two raw datasets with an inner join on song title and performer, so only songs found in both are kept. Each song is kept once, at the week it reached its peak chart position and the script checks that no song and performer combination appears twice. Since a song can have several genres (for example, ['dance pop', 'pop', 'post-teen pop']), we keep only the first one in a new `primary_genre` column and songs with no genre listed are removed. The script then drops the unused columns (including `Previous Week Position` and `spotify_genre`) and any rows with missing values, creates the binary target variable `top_10` and the `year` feature from `WeekID` and saves the cleaned dataset to `data/processed/df_final_cleaned.csv`. Lastly, the script splits the cleaned dataset into 70% training data and 30% testing data using a random seed of 552. The resulting datasets are saved as `data/processed/df_final_train.csv` and `data/processed/df_final_test.csv`, respectively.
 
 ## Analysis 
 
