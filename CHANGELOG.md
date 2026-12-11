@@ -6,6 +6,6 @@
 
   ([#143](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/143)), [#131](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/131)),
 
-- **TA, Milestone 1:** The narration of the methods and metric choices was not clear, and the metrics were not explained in plain words. Added a plain-language explanation of precision, recall and the F1 score, with an example to the Modelling Methods section of the report and explained why we chose the model by F1 score instead of accuracy.
+- **TA, Milestone 1:** The narration of the methods and metric choices was not clear, and the metrics were not explained in plain words. Added clearer explanation of precision, recall and the F1 score, with an example to the Modelling Methods section of the report and explained why we chose the model by F1 score instead of accuracy.
   
   ([#150](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/#150))
