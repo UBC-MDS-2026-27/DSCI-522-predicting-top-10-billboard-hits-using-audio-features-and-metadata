@@ -15,3 +15,7 @@ analysis/*.html
 
 # Secrets
 .env
+# Generated data and results
+data/processed/
+results/
+*.pickle
