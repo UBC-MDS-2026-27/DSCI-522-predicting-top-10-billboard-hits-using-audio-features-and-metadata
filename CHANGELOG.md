@@ -22,3 +22,7 @@
 - **Peer review (reviewer: @leonwiki25-web):** Several subsections under Methods overlapped in describing the data cleaning process. Combined the six cleaning and splitting subsections into one "Data cleaning and splitting" subsection that describes merging, deduplication, genre selection, target creation and the 70/30 train/test split once, in order.
 
   ([#162](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/issues/#162))
+
+- **Peer review (reviewer: @delaneywoods):** The Code of Conduct had no contact information under "Reporting Violations". Added a named contact person with an email address for private reports, and an alternative contact in case the report involves that person. ([#155](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/155), [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/26#issuecomment-7564351525))
+
+- **Peer review (reviewer: @delaneywoods):** The random seed was not consistent: data splitting used `--seed 552`, but model training used `--seed 522`. Changed the model training seed to 552 in the `Makefile` and in `scripts/fit_model.py`, so the whole pipeline uses the same seed. ([#155](https://github.com/UBC-MDS-2026-27/DSCI-522-predicting-top-10-billboard-hits-using-audio-features-and-metadata/pull/155), [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/26#issuecomment-7564351525))
